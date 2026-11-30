@@ -1,11 +1,11 @@
-Sparguiden 2026-11-28 01:31:24
+Sparguiden 2026-11-30 16:15:31
 Lea Bank: 2.45
 Moank: 2.95
 Bluestep Bank: 2.95
 EP Bank: 2.85
 Resurs Bank: 2.35
-Nordiska: undefined
-Nordiska2: undefined
+Nordiska: 3.05
+Nordiska2: 2.90
 MedMera Bank: 2.95
 SBAB: 2.40
 Skandia Bank: 2.45
@@ -37,7 +37,7 @@ Brixo: 3.00
 Ekobanken: 0.65
 Landshypotek: 2.45
 Myntro: 3.00
-PRA Spar: 3.00
+PRA Spar: 2.90
 SevenDay Bank: 1.65
 Sparbanken Spira: 1.95
 Ålandsbanken: 1.95
