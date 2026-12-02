@@ -5,9 +5,8 @@ on:
   pull_request:
     branches: [ main, master ]
   schedule:
-    - cron: '10 17 * * Mon-Fri'
-    - cron: '10 4 * * Mon-Fri'
-
+    - cron: '45 7,18 * * 1-5'
+    - Timezone: Europe/Stockholm
 jobs:
   test:
     timeout-minutes: 60
