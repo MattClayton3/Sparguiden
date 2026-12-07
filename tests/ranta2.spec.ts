@@ -111,6 +111,11 @@ let fedeltachange = "";
 let arktikaranta:any;
 let old_arktikaranta:any;
 let arktikachange = "";
+
+let vidarktikaranta:any;
+let old_vidarktikaranta:any;
+let vidarktikachange = "";
+
 let brixoranta:any;
 let old_brixoranta:any;
 let brixochange = "";
@@ -148,6 +153,7 @@ let trettioEn = '<a href="" style="text-decoration: none;"><span role="img" aria
 let sparKonto = '<a href="" style="text-decoration: none;"><span role="img" aria-label="Sparkonto" title="Vanligt sparkonto.">&#128176;</span></a>'
 let hardKodad = '<a href="" style="text-decoration: none;"><span role="img" aria-label="Hårdkodad ränta" title="OBS! Hårdkodad ränta. Dubbelkolla räntan.">&#128204;</span></a>'
 let autoForlang = '<a href="" style="text-decoration: none;"><span role="img" aria-label="Automatisk förlängning" title="Automatisk förlängning möjlig.">&#127905;</span></a>'
+let vidForlang = '<a href="" style="text-decoration: none;"><span role="img" aria-label="Förlängning" title="Vid förlängning.">&#128202;</span></a>'
 let bonus = '<a href="" style="text-decoration: none;"><span role="img" aria-label="Bonus" title="Bonus vid förlängning.">&#129518;</span></a>'
 let rantaUppOld = '<a href="" style="text-decoration: none;"><span role="img" aria-label="Ränte höjning" title="Räntan har höjts seda förra kontrollen. Tidigare värde inom ().">&#9195;</span></a>'
 let rantaNerOld = '<a href="" style="text-decoration: none;"><span role="img" aria-label="Ränte sänkning" title="Räntan har sänkts seda förra kontrollen. Tidigare värde inom ().">&#9196;</span></a>'
@@ -300,6 +306,12 @@ for (const line of lines.slice(0, -1)) {
       old_arktikaranta = rate.trim();
       console.log(`Arktika Spar Rate: ${old_arktikaranta}`);
     }
+
+    if (trimmedName === 'Vid Forlangning Arktika Spar') {
+      old_vidarktikaranta = rate.trim();
+      console.log(`Vid Forlangning Arktika Spar Rate: ${old_vidarktikaranta}`);
+    }
+
     if (trimmedName === 'Brixo') {
       old_brixoranta = rate.trim();
       console.log(`Brixo Rate: ${old_brixoranta}`);
@@ -1468,11 +1480,30 @@ test('Arktika Spar', async ({ page }) => {
       let arktikakollen = arktikabody.substring(arktikakord, arktikakord+20)
       arktikaranta = arktikabody.substring(arktikakord+97, arktikakord+101)
       arktikaranta = arktikaranta.replace(',', '.');
+      //String to number conversion for main interest rate
+      const number1 = Number(arktikaranta);
       //console.log('Content:', arktikabody);
       //console.log('Index..:', arktikakord);
       //console.log('Content:', arktikakollen);
+      
+      //Bonus steget.
+      let bonusarktikaranta = arktikabody.substring(arktikakord+176, arktikakord+180)
+      bonusarktikaranta = bonusarktikaranta.replace(',', '.');
+      
+      //String to number conversion for bonus
+      const number2 = Number(bonusarktikaranta);
+
       console.log('Arktika Spar');
       console.log('Fast 3 månaders ränta:', arktikaranta, '%');
+      console.log('Bonus................:', bonusarktikaranta, '%');
+      let tempvidarktikaranta = number1 + number2;
+      console.log('Ränta + Bonus........:', tempvidarktikaranta, '%');
+
+      //Number to string conversion for vidarktikaranta
+      vidarktikaranta = tempvidarktikaranta.toString();
+      console.log('Ränta + Bonus String.:', vidarktikaranta, '%');
+
+      //Urräntan
       if (arktikaranta > old_arktikaranta) {
         console.log('Räntan har höjts!');
         arktikachange = `${rantaUpp} (${old_arktikaranta})`;
@@ -1481,6 +1512,16 @@ test('Arktika Spar', async ({ page }) => {
         console.log('Räntan har sänkts!');
         arktikachange = `${rantaNer} (${old_arktikaranta})`;
       }
+
+      //Urräntan + bonus
+      if (vidarktikaranta > old_vidarktikaranta) {
+        console.log('Räntan har höjts!');
+        vidarktikachange = `${rantaUpp} (${old_vidarktikaranta})`;
+      }
+      if (vidarktikaranta < old_vidarktikaranta) {
+        console.log('Räntan har sänkts!');
+        vidarktikachange = `${rantaNer} (${old_vidarktikaranta})`;
+      }      
     }
   }
 });
@@ -1870,6 +1911,11 @@ test('Sammanställning', async () => {
   console.log('Arktika Spar');
   console.log('Fast 3 månaders ränta:', arktikaranta, '%');
   console.log('');
+
+  console.log('Arktika Spar + Bonus');
+  console.log('Fast 3 månaders ränta:', vidarktikaranta, '%');
+  console.log('');
+
   console.log('Brixo');
   console.log('Fast 3 månaders ränta:', brixoranta, '%');
   console.log('');
@@ -1921,10 +1967,10 @@ test('Sorterat', async () => {
     { banknamn: 'MedMera Bank', bank: `<a href="https://medmerabank.se/spara/fastrantekonto" target="_blank">MedMera Bank</a>`, ranta: medranta, change: medchange},
     { banknamn: 'SBAB', bank: `<a href="https://www.sbab.se/1/privat/spara/sparkonto/fastrantekonto.html?content=second" target="_blank">SBAB</a> ${autoForlang}`, ranta: sbabranta, change: sbabchange},
     { banknamn: 'Skandia Bank', bank: `<a href="https://www.skandia.se/vardagstjanster/konton-kort/fastrantekonto/" target="_blank">Skandia</a>`, ranta: Skandiaranta, change: Skandiachange},
-    { banknamn: 'Swedbank', bank: `<a href="https://www.swedbank.se/privat/spara-och-placera/sparkonton/fastrantekonto.html" target="_blank">Swedbank</a>`, ranta: swedbankranta, change: swedbankchange},
-    { banknamn: 'Nordea', bank: `<a href="https://www.nordea.se/privat/produkter/spara-investera/sparkonton/fastrantekonto.html" target="_blank">Nordea</a>`, ranta: nordearanta, change: nordeachange},
+    { banknamn: 'Swedbank', bank: `<a href="https://www.swedbank.se/privat/spara-och-placera/sparkonton/fastrantekonto.html" target="_blank">Swedbank</a> ${autoForlang}`, ranta: swedbankranta, change: swedbankchange},
+    { banknamn: 'Nordea', bank: `<a href="https://www.nordea.se/privat/produkter/spara-investera/sparkonton/fastrantekonto.html" target="_blank">Nordea</a> ${autoForlang}`, ranta: nordearanta, change: nordeachange},
     { banknamn: 'Handelsbanken', bank: `<a href="https://www.handelsbanken.se/sv/privat/spara/sparkonton-och-rantor" target="_blank">Handelsbanken</a> ${autoForlang}`, ranta: shbranta, change: shbchange},
-    { banknamn: 'SEB', bank: `<a href="https://seb.se/privat/spara-och-investera/sparkonto-och-depa/placeringskonto?icmp=sebsep_enklaspar_rb_x_placeringskonto#sparkonto" target="_blank">SEB</a>`, ranta: sebranta, change: sebchange},
+    { banknamn: 'SEB', bank: `<a href="https://seb.se/privat/spara-och-investera/sparkonto-och-depa/placeringskonto?icmp=sebsep_enklaspar_rb_x_placeringskonto#sparkonto" target="_blank">SEB</a> ${autoForlang}`, ranta: sebranta, change: sebchange},
     { banknamn: 'Länsförsäkringar', bank: `<a href="https://www.lansforsakringar.se/stockholm/privat/bank/spara/alla-konton-for-sparande/fastrantekonto/" target="_blank">Länsförsäkringar</a>`, ranta: lansfranta, change: lansfchange},
     { banknamn: 'Collector', bank: `<a href="https://www.collector.se/spara-pengar/aktuella-sparrantor/" target="_blank">Collector</a>`, ranta: collectorranta, change: collectorchange},
     { banknamn: 'Marginalen Bank', bank: `<a href="https://www.marginalen.se/privat/banktjanster/spara/fastrantekonto/" target="_blank">Marginalen Bank</a>`, ranta: marginalranta, change: marginalchange},
@@ -1933,7 +1979,7 @@ test('Sorterat', async () => {
     { banknamn: 'Svea Bank', bank: `<a href="https://www.svea.com/sv-se/privat/spara/fastr%C3%A4ntekonto" target="_blank">Svea</a>`, ranta: svearanta, change: sveachange},
     { banknamn: 'Qred Bank', bank: `<a href="https://www.qred.se/sparkonto" target="_blank">Qred Bank</a>`, ranta: qredranta, change: qredchange},
     { banknamn: 'Plus 1 (Nstart)', bank: `<a href="https://www.plus1.com/" target="_blank">Plus 1</a>`, ranta: nstartranta, change: nstartchange},
-    { banknamn: 'Sparbanken Syd', bank: `<a href="https://www.sparbankensyd.se/sv/privat/vara-tjanster/spara/sparkonto" target="_blank">Sparbanken Syd</a>`, ranta: sparsydranta, change: sparsydchange},
+    { banknamn: 'Sparbanken Syd', bank: `<a href="https://www.sparbankensyd.se/sv/privat/vara-tjanster/spara/sparkonto" target="_blank">Sparbanken Syd</a> ${autoForlang}`, ranta: sparsydranta, change: sparsydchange},
     { banknamn: 'Borgo', bank: `<a href="https://www.borgohypotek.se/sparkonto#privatpersoner" target="_blank">Borgo</a>`, ranta: borgoranta, change: borgochange},
     //{ banknamn: 'Brocc', bank: `<a href="https://brocc.se/spara" target="_blank">Brocc</a> &#128198;', ranta: broccranta},
     { banknamn: 'JAK Medlemsbank', bank: `<a href="https://www.jak.se/spara-placera/oppna-konto/" target="_blank">JAK Medlemsbank</a>`, ranta: jakranta, change: jakchange},
@@ -1952,8 +1998,9 @@ test('Sorterat', async () => {
     { banknamn: 'Myntro', bank: `<a href="https://myntrosavings.se/" target="_blank">Myntro</a>`, ranta: myntroranta, change: myntrochange},
     { banknamn: 'PRA Spar', bank: `<a href="https://praspar.se/" target="_blank">PRA Spar</a> ${autoForlang}`, ranta: prasparranta, change: prasparchange},
     { banknamn: 'SevenDay Bank', bank: `<a href="https://www.sevenday.se/" target="_blank">SevenDay Bank</a>`, ranta: sevendayranta, change: sevendaychange},
-    { banknamn: 'Sparbanken Spira', bank: `<a href="https://www.sparbankenspira.se/privat/spara-och-placera/fastrantekonto.html" target="_blank">Sparbanken Spira</a>`, ranta: sparspiraranta, change: sparspirachange},   
+    { banknamn: 'Sparbanken Spira', bank: `<a href="https://www.sparbankenspira.se/privat/spara-och-placera/fastrantekonto.html" target="_blank">Sparbanken Spira</a> ${autoForlang}`, ranta: sparspiraranta, change: sparspirachange},   
     { banknamn: 'Arktika Spar', bank: `<a href="https://www.arktikaspar.se/" target="_blank">Arktika Spar</a> ${autoForlang} ${bonus}`, ranta: arktikaranta, change: arktikachange},
+    { banknamn: 'Arktika Spar + Bonus', bank: `<a href="https://www.arktikaspar.se/" target="_blank">Arktika Spar + Bonus</a> ${bonus}`, ranta: vidarktikaranta, change: vidarktikachange},
     { banknamn: 'Ålandsbanken', bank: `<a href="https://www.alandsbanken.se/banktjanster/konton/fastrantekonto" target="_blank">Ålandsbanken</a>`, ranta: alandranta, change: alandchange},
     { banknamn: 'Zaver', bank: `<a href="https://www.zaver.com/sv-se/privat/sparrantor" target="_blank">Zaver</a>`, ranta: zaverranta, change: zaverchange},
   ];
@@ -2406,6 +2453,7 @@ amountInput.addEventListener('input', updatePayouts);
   fs.appendFileSync(historikFile, 'Danske Bank: ' + danskranta + '\n');
   fs.appendFileSync(historikFile, 'Fedelta: ' + fedeltaranta + '\n');
   fs.appendFileSync(historikFile, 'Arktika Spar: ' + arktikaranta + '\n');
+  fs.appendFileSync(historikFile, 'Arktika Spar + Bonus: ' + vidarktikaranta + '\n');
   fs.appendFileSync(historikFile, 'Brixo: ' + brixoranta + '\n');
   fs.appendFileSync(historikFile, 'Ekobanken: ' + ekoranta + '\n');
   fs.appendFileSync(historikFile, 'Landshypotek: ' + landsranta + '\n');
