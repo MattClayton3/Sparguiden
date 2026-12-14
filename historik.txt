@@ -1,4 +1,4 @@
-Sparguiden 2026-12-12 00:49:51
+Sparguiden 2026-12-14 19:20:24
 Lea Bank: 2.45
 Moank: 3.05
 Bluestep Bank: 3.06
@@ -43,3 +43,4 @@ SevenDay Bank: 1.65
 Sparbanken Spira: 1.95
 Ålandsbanken: 1.95
 Zaver: 3.00
+Volvofinans: undefined
