@@ -1655,6 +1655,7 @@ test('PRA Spar', async ({ page }) => {
   let prasparresponse = await page.goto('https://praspar.se/');
   //await page.getByRole('button', { name: 'OK till alla' }).click();
   await expect(page.locator('#content')).toContainText('Aktuell ränta');
+  await page.waitForTimeout(2000);
   await page.getByRole('button', { name: 'Visa nästa konto' }).click();
   await expect(page.locator('#pra-rate-name')).toContainText('Sparkonto Fast 3 månader');
   await expect(page.locator('#pra-rate-big')).toMatchAriaSnapshot(`- text: /\\d+,\\d+%/`);
@@ -1840,8 +1841,8 @@ test('Volvofinans', async ({ page }) => {
 
     let newWay = await page.locator('#main').innerHTML();
     //console.log('Index..:', newWay);
-    let volvokord = newWay.indexOf('3 månader</strong></td><td>')
-    let  volvoranta = newWay.substring(volvokord+27, volvokord+31)
+    let volvoord = newWay.indexOf('3 månader</strong></td><td>')
+      volvoranta = newWay.substring(volvoord+27, volvoord+31)
       volvoranta = volvoranta.replace(',', '.');
       console.log('Volvofinans');
       console.log('Fast 3 månaders ränta:', volvoranta, '%');
@@ -2061,7 +2062,7 @@ test('Sorterat', async () => {
     { banknamn: 'Arktika Spar + Bonus', bank: `<a href="https://www.arktikaspar.se/" target="_blank">Arktika Spar + Bonus</a> ${bonus}`, ranta: vidarktikaranta, change: vidarktikachange},
     { banknamn: 'Ålandsbanken', bank: `<a href="https://www.alandsbanken.se/banktjanster/konton/fastrantekonto" target="_blank">Ålandsbanken</a>`, ranta: alandranta, change: alandchange},
     { banknamn: 'Zaver', bank: `<a href="https://www.zaver.com/sv-se/privat/sparrantor" target="_blank">Zaver</a>`, ranta: zaverranta, change: zaverchange},
-  { banknamn: 'Volvofinans', bank: `<a href="https://www.volvofinans.se/privat/spara/fastrantekonto/" target="_blank">Volvofinans</a>`, ranta: volvoranta, change: volvochange}
+    { banknamn: 'Volvofinans', bank: `<a href="https://www.volvofinans.se/privat/spara/fastrantekonto/" target="_blank">Volvofinans</a>`, ranta: volvoranta, change: volvochange},
   ];
   
   bankarr.sort((a,b) => {
