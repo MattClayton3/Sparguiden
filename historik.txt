@@ -1,4 +1,4 @@
-Sparguiden 2026-12-14 20:56:12
+Sparguiden 2026-12-14 20:06:05
 Lea Bank: 2.45
 Moank: 3.05
 Bluestep Bank: 3.06
@@ -28,7 +28,7 @@ Aros Kapital: 2.95
 Serafim Finans: 3.06
 Froda: 3.05
 Northmill Bank: 3.08
-Klarna: 1.78
+Klarna: orde
 HoistSpar: 3.07
 Danske Bank: 2.00
 Fedelta: 3.06
