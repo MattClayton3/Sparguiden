@@ -111,11 +111,9 @@ let fedeltachange = "";
 let arktikaranta:any;
 let old_arktikaranta:any;
 let arktikachange = "";
-
 let vidarktikaranta:any;
 let old_vidarktikaranta:any;
 let vidarktikachange = "";
-
 let brixoranta:any;
 let old_brixoranta:any;
 let brixochange = "";
@@ -143,6 +141,9 @@ let alandchange = "";
 let zaverranta:any;
 let old_zaverranta:any;
 let zaverchange = "";
+let volvoranta: any;
+let old_volvoranta: any;
+let volvochange = "";
 
 /* Emojis */
 let guldMedalj = '<a href="" style="text-decoration: none;"><span role="img" aria-label="Guldmedalj" title="Första plats.">&#129351;</span></a>'
@@ -347,6 +348,10 @@ for (const line of lines.slice(0, -1)) {
     if (trimmedName === 'Zaver') {
       old_zaverranta = rate.trim();
       console.log(`Zaver Rate: ${old_zaverranta}`);
+    }
+    if (trimmedName === 'Volvofinans') {
+      old_volvoranta = rate.trim();
+      console.log(`Volvofinans Rate: ${old_volvoranta}`);
     }    
 
 
@@ -1798,6 +1803,58 @@ test('Zaver', async ({ page }) => {
   }
 });
 
+test('Volvofinans', async ({ page }) => {
+  let volvoresponse = await page.goto('https://www.volvofinans.se/privat/spara/fastrantekonto/');
+  await page.getByRole('button', { name: 'Tillåt alla cookies' }).click();
+  await page.getByRole('cell', { name: '3 månader' }).click();
+  await page.getByRole('cell', { name: '2,50%' }).click();
+  //console.log(volvoresponse?.status());
+  //console.log(volvoresponse);
+
+  await expect(page.locator('#main')).toMatchAriaSnapshot(`
+    - heading "Aktuell ränta på fasträntekonto" [level=2]
+    - paragraph: Välj om du vill binda pengarna i 3 eller 6 månader. Räntan fastställs när du öppnar kontot och är sedan densamma under hela bindningstiden.
+    - table:
+      - rowgroup:
+        - row "Bindningstid Fast årsränta":
+          - cell "Bindningstid":
+            - strong: Bindningstid
+          - cell "Fast årsränta":
+            - strong: Fast årsränta
+        - row /3 månader \\d+,\\d+%/:
+          - cell "3 månader":
+            - strong: 3 månader
+          - cell /\\d+,\\d+%/:
+            - text: ""
+            - strong
+        - row /6 månader \\d+,\\d+%/:
+          - cell "6 månader":
+            - strong: 6 månader
+          - cell /\\d+,\\d+%/
+    - paragraph
+    - list:
+      - listitem: Spara med full koll på räntan under bindningstiden.
+      - listitem: /Välj att binda minst \\d+ \\d+ kronor med möjlighet till högre ränta i 3 eller 6 månader\\./
+      - listitem: Efter bindningstiden förs dina sparpengar och intjänad ränta automatiskt tillbaka till ditt rörliga sparkonto.
+    `);
+
+    let newWay = await page.locator('#main').innerHTML();
+    //console.log('Index..:', newWay);
+    let volvokord = newWay.indexOf('3 månader</strong></td><td>')
+    let  volvoranta = newWay.substring(volvokord+27, volvokord+31)
+      volvoranta = volvoranta.replace(',', '.');
+      console.log('Volvofinans');
+      console.log('Fast 3 månaders ränta:', volvoranta, '%');
+      if (volvoranta > old_volvoranta) {
+        console.log('Räntan har höjts!');
+        volvochange = `${rantaUpp} (${old_volvoranta})`;
+      }
+      if (volvoranta < old_volvoranta) {
+        console.log('Räntan har sänkts!');
+        volvochange = `${rantaNer} (${old_volvoranta})`;
+      }
+});
+
 test('Sammanställning', async () => {
   console.log('Sammanställning...');
   //console.log('');
@@ -1911,11 +1968,9 @@ test('Sammanställning', async () => {
   console.log('Arktika Spar');
   console.log('Fast 3 månaders ränta:', arktikaranta, '%');
   console.log('');
-
   console.log('Arktika Spar + Bonus');
   console.log('Fast 3 månaders ränta:', vidarktikaranta, '%');
   console.log('');
-
   console.log('Brixo');
   console.log('Fast 3 månaders ränta:', brixoranta, '%');
   console.log('');
@@ -1942,6 +1997,9 @@ test('Sammanställning', async () => {
   console.log('');
   console.log('Zaver');
   console.log('Fast 3 månaders ränta:', zaverranta, '%');
+  console.log('');
+  console.log('Volvofinans');
+  console.log('Fast 3 månaders ränta:', volvoranta, '%');
   console.log('');       
   // ...
 });
@@ -2003,6 +2061,7 @@ test('Sorterat', async () => {
     { banknamn: 'Arktika Spar + Bonus', bank: `<a href="https://www.arktikaspar.se/" target="_blank">Arktika Spar + Bonus</a> ${bonus}`, ranta: vidarktikaranta, change: vidarktikachange},
     { banknamn: 'Ålandsbanken', bank: `<a href="https://www.alandsbanken.se/banktjanster/konton/fastrantekonto" target="_blank">Ålandsbanken</a>`, ranta: alandranta, change: alandchange},
     { banknamn: 'Zaver', bank: `<a href="https://www.zaver.com/sv-se/privat/sparrantor" target="_blank">Zaver</a>`, ranta: zaverranta, change: zaverchange},
+  { banknamn: 'Volvofinans', bank: `<a href="https://www.volvofinans.se/privat/spara/fastrantekonto/" target="_blank">Volvofinans</a>`, ranta: volvoranta, change: volvochange}
   ];
   
   bankarr.sort((a,b) => {
@@ -2463,6 +2522,7 @@ amountInput.addEventListener('input', updatePayouts);
   fs.appendFileSync(historikFile, 'Sparbanken Spira: ' + sparspiraranta + '\n');
   fs.appendFileSync(historikFile, 'Ålandsbanken: ' + alandranta + '\n');
   fs.appendFileSync(historikFile, 'Zaver: ' + zaverranta + '\n');
+  fs.appendFileSync(historikFile, 'Volvofinans: ' + volvoranta + '\n');
 
   
   // const execute = utils.promisify(exec);
