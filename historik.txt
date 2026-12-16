@@ -1,7 +1,7 @@
-Sparguiden 2026-12-14 20:06:05
+Sparguiden 2026-12-16 03:14:12
 Lea Bank: 2.45
 Moank: 3.05
-Bluestep Bank: 3.06
+Bluestep Bank: 3.07
 EP Bank: 2.85
 Resurs Bank: 2.35
 Nordiska: 3.05
@@ -17,20 +17,20 @@ Länsförsäkringar Bank: 2.00
 Collector: 2.70
 Marginalen Bank: 2.85
 Qliro: 2.40
-Coeli: 3.05
+Coeli: 3.15
 Svea Bank: 3.05
 Qred Bank: 3.06
 Nstart: 3.05
 Sparbanken Syd: 2.15
-Borgo: 3.07
+Borgo: 3.10
 JAK: 2.05
 Aros Kapital: 2.95
 Serafim Finans: 3.06
-Froda: 3.05
+Froda: 3.10
 Northmill Bank: 3.08
-Klarna: orde
+Klarna: 1.78
 HoistSpar: 3.07
-Danske Bank: 2.00
+Danske Bank: undefined
 Fedelta: 3.06
 Arktika Spar: 2.98
 Arktika Spar + Bonus: 3.13
@@ -42,5 +42,5 @@ PRA Spar: 3.05
 SevenDay Bank: 1.65
 Sparbanken Spira: 1.95
 Ålandsbanken: 1.95
-Zaver: 3.00
+Zaver: 3.05
 Volvofinans: 2.50
