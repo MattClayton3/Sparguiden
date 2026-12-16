@@ -1,4 +1,4 @@
-Sparguiden 2026-12-16 08:51:01
+Sparguiden 2026-12-16 18:24:45
 Lea Bank: 2.45
 Moank: 3.05
 Bluestep Bank: 3.07
@@ -8,7 +8,7 @@ Nordiska: 3.05
 Nordiska2: 2.90
 MedMera Bank: 2.95
 SBAB: 2.40
-Skandia Bank: 2.45
+Skandia Bank: undefined
 Swedbank: 1.95
 Handelsbanken: 1.80
 Nordea: 1.95
