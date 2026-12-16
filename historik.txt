@@ -1,4 +1,4 @@
-Sparguiden 2026-12-16 03:14:12
+Sparguiden 2026-12-16 08:51:01
 Lea Bank: 2.45
 Moank: 3.05
 Bluestep Bank: 3.07
@@ -30,7 +30,7 @@ Froda: 3.10
 Northmill Bank: 3.08
 Klarna: 1.78
 HoistSpar: 3.07
-Danske Bank: undefined
+Danske Bank: 2.00
 Fedelta: 3.06
 Arktika Spar: 2.98
 Arktika Spar + Bonus: 3.13
