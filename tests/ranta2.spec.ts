@@ -658,11 +658,11 @@ test('Skandia Bank', async ({ page }) => {
   if (skandiaresponse) {
     let status = skandiaresponse.status();
     let skandiabody = await skandiaresponse.text();
-    //console.log(skandiabody)
-    if (skandiabody.includes('Fasträntekonto')) {
-      let skandiabord = skandiabody.indexOf('"cellHeader": "Fast ränta",')
+    console.log(skandiabody)
+    //if (skandiabody.includes('Fasträntekonto')) {
+      let skandiabord = skandiabody.indexOf('r&#xE4;nta&quot;,&quot;cells&quot;:[&quot;')
       let skandiakollen = skandiabody.substring(skandiabord, skandiabord+20)
-      Skandiaranta = skandiabody.substring(skandiabord+80, skandiabord+84)
+      Skandiaranta = skandiabody.substring(skandiabord+42, skandiabord+46)
       Skandiaranta = Skandiaranta.replace(',', '.');
       //console.log('Content:', skandiabody);
       //console.log('Index..:', skandiabord);
@@ -677,7 +677,7 @@ test('Skandia Bank', async ({ page }) => {
         console.log('Räntan har sänkts!');
         Skandiachange = `${rantaNer} (${old_Skandiaranta})`;
       }
-    }
+    //}
   }
 });
 
@@ -2313,7 +2313,7 @@ test('Sorterat', async () => {
   fs.appendFileSync(outputFile2, '<table class="ledger-table">\n');
   fs.appendFileSync(outputFile2, '<thead>\n');
   fs.appendFileSync(outputFile2, '<tr>\n');
-  fs.appendFileSync(outputFile2, '<th>Bank &#127974;<br>Fasträntekonto 3 månader</th>\n');
+  fs.appendFileSync(outputFile2, '<th>Bank -ish &#127974;<br>Fasträntekonto 3 månader</th>\n');
   fs.appendFileSync(outputFile2, '<th>Ränta %</th>\n');
   fs.appendFileSync(outputFile2, '<th>Kvartal (netto) kr</th>\n');
   fs.appendFileSync(outputFile2, '<th>Dag (netto) kr</th>\n');
