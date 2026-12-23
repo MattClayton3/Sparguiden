@@ -1,4 +1,4 @@
-Sparguiden 2026-12-22 15:20:28
+Sparguiden 2026-12-23 15:29:39
 Lea Bank: 2.55
 Moank: 3.20
 Bluestep Bank: 3.10
@@ -24,7 +24,7 @@ Nstart: 3.17
 Sparbanken Syd: 2.15
 Borgo: 3.10
 JAK: 2.05
-Aros Kapital: undefined
+Aros Kapital: 2.95
 Serafim Finans: 3.16
 Froda: 3.10
 Northmill Bank: 3.20
@@ -37,7 +37,7 @@ Arktika Spar + Bonus: 3.13
 Brixo: 3.22
 Ekobanken: 0.65
 Landshypotek: 2.45
-Myntro: undefined
+Myntro: 3.00
 PRA Spar: 3.20
 SevenDay Bank: 1.65
 Sparbanken Spira: 1.95
